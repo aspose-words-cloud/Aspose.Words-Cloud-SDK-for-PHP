@@ -1805,7 +1805,7 @@ class WordsApi implements Encryptor
      *
      * @throws \Aspose\Words\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return \Aspose\Words\Model\DocumentResponse
+     * @return \Aspose\Words\Model\CompareDocumentResponse
      */
     public function compareDocument(Requests\compareDocumentRequest $request)
     {
@@ -1833,11 +1833,11 @@ class WordsApi implements Encryptor
      *
      * @throws \Aspose\Words\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return array of \Aspose\Words\Model\DocumentResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Aspose\Words\Model\CompareDocumentResponse, HTTP status code, HTTP response headers (array of strings)
      */
     private function compareDocumentWithHttpInfo(Requests\compareDocumentRequest $request)
     {
-        $returnType = '\Aspose\Words\Model\DocumentResponse';
+        $returnType = '\Aspose\Words\Model\CompareDocumentResponse';
         $this->_checkAuthToken();
         $req = $request->createRequest($this->config);
 
@@ -1883,7 +1883,7 @@ class WordsApi implements Encryptor
         } catch (ApiException $e) {
             switch ($e->getCode()) {
             case 200:
-                    $data = ObjectSerializer::deserialize($e->getResponseBody(), '\Aspose\Words\Model\DocumentResponse', $e->getResponseHeaders());
+                    $data = ObjectSerializer::deserialize($e->getResponseBody(), '\Aspose\Words\Model\CompareDocumentResponse', $e->getResponseHeaders());
                     $e->setResponseObject($data);
                 break;
             }
@@ -1923,7 +1923,7 @@ class WordsApi implements Encryptor
      */
     private function compareDocumentAsyncWithHttpInfo(Requests\compareDocumentRequest $request) 
     {
-        $returnType = '\Aspose\Words\Model\DocumentResponse';
+        $returnType = '\Aspose\Words\Model\CompareDocumentResponse';
         $requestModel = $request;
         $request = $request->createRequest($this->config);
 

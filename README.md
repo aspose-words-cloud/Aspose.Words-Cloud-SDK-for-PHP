@@ -16,6 +16,7 @@ This repository contains Aspose.Words Cloud SDK for PHP source code. This SDK al
 ## Enhancements in Version 26.12
 
 - Added 'InsertDrawingObjectByReference' method to insert a drawing object with the image passed as 'FileReference': a storage path in the document folder or its subfolders, a public HTTP(S) URL, or a request part.
+- Added 'CompareDocumentResponse' class with 'RevisionsCount' property, returned by 'CompareDocument' and 'CompareDocumentOnline' methods to report the number of revisions created by the comparison.
 
 
 ## Enhancements in Version 26.10

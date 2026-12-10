@@ -46,7 +46,7 @@ class CompareDocumentOnlineResponse
     }
 
     /*
-     * The REST response with a document description.
+     * The REST response with a description of the document produced by the comparison.
      */
     public function getmodel()
     {
@@ -54,7 +54,7 @@ class CompareDocumentOnlineResponse
     }
 
     /*
-     * The REST response with a document description.
+     * The REST response with a description of the document produced by the comparison.
      */
     public function setmodel($value)
     {
