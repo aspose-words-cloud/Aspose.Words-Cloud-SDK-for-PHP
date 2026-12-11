@@ -513,7 +513,7 @@ class CompareDocumentRequest extends BaseApiRequest
      */
     public function getResponseType()
     {
-        return '\Aspose\Words\Model\DocumentResponse';
+        return '\Aspose\Words\Model\CompareDocumentResponse';
     }
 
     public function getOriginalRequest()
@@ -523,6 +523,6 @@ class CompareDocumentRequest extends BaseApiRequest
 
     public function deserializeResponse($response)
     {
-        $responseBody = $response->getBody();if ('\Aspose\Words\Model\DocumentResponse' === '\SplFileObject' || '\Aspose\Words\Model\DocumentResponse' === 'FILES_COLLECTION') {$content = $responseBody;} else {$content = $responseBody->getContents();if ('\Aspose\Words\Model\DocumentResponse' !== 'string') {$content = json_decode($content);}}return ObjectSerializer::deserialize($content, '\Aspose\Words\Model\DocumentResponse', $response->getHeaders());
+        $responseBody = $response->getBody();if ('\Aspose\Words\Model\CompareDocumentResponse' === '\SplFileObject' || '\Aspose\Words\Model\CompareDocumentResponse' === 'FILES_COLLECTION') {$content = $responseBody;} else {$content = $responseBody->getContents();if ('\Aspose\Words\Model\CompareDocumentResponse' !== 'string') {$content = json_decode($content);}}return ObjectSerializer::deserialize($content, '\Aspose\Words\Model\CompareDocumentResponse', $response->getHeaders());
     }
 }

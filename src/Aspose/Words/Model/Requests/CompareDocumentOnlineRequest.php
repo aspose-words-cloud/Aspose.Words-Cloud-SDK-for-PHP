@@ -456,7 +456,7 @@ class CompareDocumentOnlineRequest extends BaseApiRequest
     {
         $multipart = ObjectSerializer::parseMultipart($response->getBody(), $response->getHeaders());
         return new CompareDocumentOnlineResponse(
-          ObjectSerializer::deserialize(json_decode(ObjectSerializer::findPartByName($multipart, 'Model')['body']), '\Aspose\Words\Model\DocumentResponse', ObjectSerializer::findPartByName($multipart, 'Model')['headers']),
+          ObjectSerializer::deserialize(json_decode(ObjectSerializer::findPartByName($multipart, 'Model')['body']), '\Aspose\Words\Model\CompareDocumentResponse', ObjectSerializer::findPartByName($multipart, 'Model')['headers']),
           ObjectSerializer::deserialize(ObjectSerializer::findPartByName($multipart, 'Document')['body'], 'FILES_COLLECTION', ObjectSerializer::findPartByName($multipart, 'Document')['headers']));
     }
 }
