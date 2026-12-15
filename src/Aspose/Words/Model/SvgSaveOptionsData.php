@@ -190,6 +190,7 @@ class SvgSaveOptionsData extends FixedPageSaveOptionsData
     const TEXT_OUTPUT_MODE_USE_SVG_FONTS = 'UseSvgFonts';
     const TEXT_OUTPUT_MODE_USE_TARGET_MACHINE_FONTS = 'UseTargetMachineFonts';
     const TEXT_OUTPUT_MODE_USE_PLACED_GLYPHS = 'UsePlacedGlyphs';
+    const TEXT_OUTPUT_MODE_USE_WEB_FONTS = 'UseWebFonts';
 
     /*
      * Gets allowable values of the enum
@@ -201,7 +202,8 @@ class SvgSaveOptionsData extends FixedPageSaveOptionsData
         return [
             self::TEXT_OUTPUT_MODE_USE_SVG_FONTS,
             self::TEXT_OUTPUT_MODE_USE_TARGET_MACHINE_FONTS,
-            self::TEXT_OUTPUT_MODE_USE_PLACED_GLYPHS
+            self::TEXT_OUTPUT_MODE_USE_PLACED_GLYPHS,
+            self::TEXT_OUTPUT_MODE_USE_WEB_FONTS
         ];
     }
 
