@@ -36,9 +36,9 @@ trait WordDocumentSteps
      *
      * @param string $LoadEncoding encoding
      *
-     * @Given  /^I have specified encoding (.*)$/
      * @return void
      */
+    #[\Behat\Step\Given('/^I have specified encoding (.*)$/')]
     public function iHaveSpecifiedEncoding($LoadEncoding)
     {
         $this->request->set_load_encoding($LoadEncoding);
@@ -50,9 +50,9 @@ trait WordDocumentSteps
      * @param string $DocName   document name
      * @param string $SubFolder folder
      *
-     * @Given  /^I have specified document (.*) with folder (.*) in URL$/
      * @return void
      */
+    #[\Behat\Step\Given('/^I have specified document (.*) with folder (.*) in URL$/')]
     public function iHaveSpecifiedDocumentWithFolderInURL($DocName, $SubFolder)
     {
         $this->request->set_name($DocName)->set_folder(trim($this->BaseRemoteFolder() . $SubFolder, "/"));

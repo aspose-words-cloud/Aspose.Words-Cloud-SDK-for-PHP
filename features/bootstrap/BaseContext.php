@@ -47,7 +47,7 @@ class BaseContext implements Context
      */
     public function __construct()
     {
-        $this->context = new BaseTestContext();
+        $this->context = new BaseTestContext('behat');
         $this->context->setUp();
     }
 

@@ -50,9 +50,9 @@ class AlternateDocumentContext extends BaseTest\BaseContext
     /**
      * Step for executing request
      *
-     * @When   /^I execute conversion from storage \(GET document with format\)$/
      * @return void
      */
+    #[\Behat\Step\When('/^I execute conversion from storage \\(GET document with format\\)$/')]
     public function iExecuteConversionFromStorageGETDocumentWithFormat()
     {
         $this->response = $this->context->get_api()->getDocumentWithFormat($this->request);

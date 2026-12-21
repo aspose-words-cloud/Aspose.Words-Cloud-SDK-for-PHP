@@ -36,9 +36,9 @@ trait PutExecuteSteps
      *
      * @param string $TemplateName file name
      *
-     * @Given  /^I have specified a template file (.*) in request$/
      * @return void
      */
+    #[\Behat\Step\Given('/^I have specified a template file (.*) in request$/')]
     public function iHaveSpecifiedATemplateFileInRequest($TemplateName)
     {
         $template = realpath(__DIR__ . '/../../..') . '/TestData/' . self::MAILMERGEFOLDER . $TemplateName;
@@ -50,9 +50,9 @@ trait PutExecuteSteps
      *
      * @param string $Body file with data
      *
-     * @Given  /^I have specified a body (.*)$/
      * @return void
      */
+    #[\Behat\Step\Given('/^I have specified a body (.*)$/')]
     public function iHaveSpecifiedABody($Body)
     {
         $data = realpath(__DIR__ . '/../../..') . '/TestData/' . self::MAILMERGEFOLDER . $Body;

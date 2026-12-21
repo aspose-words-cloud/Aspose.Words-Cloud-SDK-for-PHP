@@ -38,9 +38,9 @@ trait StorageSteps
      * @param string $DocName   document name
      * @param string $SubFolder folder
      *
-     * @Given  /^I have uploaded document with name (.*) and subfolder is (.*) to storage$/
      * @return void
      */
+    #[\Behat\Step\Given('/^I have uploaded document with name (.*) and subfolder is (.*) to storage$/')]
     public function iHaveUploadedDocumentWithNameAndSubfolderIsToStorage($DocName, $SubFolder)
     {
         $fullName = $this->BaseRemoteFolder() . $SubFolder . $DocName;
@@ -55,9 +55,9 @@ trait StorageSteps
      * @param string $OutPath   output path
      * @param string $subfolder folder
      *
-     * @Then   /^document (.*) is existed on storage in (.*) folder$/
      * @return void
      */
+    #[\Behat\Step\Then('/^document (.*) is existed on storage in (.*) folder$/')]
     public function documentIsExistedOnStorageInOutputFolder($OutPath, $subfolder)
     {
         $remotePath = $this->BaseRemoteFolder() . $subfolder . $OutPath;
@@ -79,9 +79,9 @@ trait StorageSteps
      * @param string $OutPath   outpath for document
      * @param string $subfolder folder
      *
-     * @Given  /^There is no file (.*) on storage in (.*) folder$/
      * @return void
      */
+    #[\Behat\Step\Given('/^There is no file (.*) on storage in (.*) folder$/')]
     public function thereIsNoFileOnStorageInOutputFolder($OutPath, $subfolder)
     {
         $remotePath = $this->BaseRemoteFolder() . $subfolder . $OutPath;

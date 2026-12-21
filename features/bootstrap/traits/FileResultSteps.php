@@ -35,9 +35,9 @@ trait FileResultSteps
     /**
      * Step for attachment assertion
      *
-     * @Then   /^document is returned as an attachment$/
      * @return void
      */
+    #[\Behat\Step\Then('/^document is returned as an attachment$/')]
     public function documentIsReturnedAsAnAttachment()
     {
         Assert::assertNotNull($this->response, "Error has occurred while document convert");
@@ -48,9 +48,9 @@ trait FileResultSteps
      *
      * @param string $DestFormat format
      *
-     * @Then   /^attachment's format is (.*)$/
      * @return void
      */
+    #[\Behat\Step\Then('/^attachment\'s format is (.*)$/')]
     public function attachmentSFormatIs($DestFormat)
     {
         if ($this->response instanceof SplFileObject) {

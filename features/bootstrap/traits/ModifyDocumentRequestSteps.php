@@ -36,9 +36,9 @@ trait ModifyDocumentRequestSteps
      *
      * @param string $DestinationFileName destination file name
      *
-     * @Given  /^I have specified a destFileName (.*)$/
      * @return void
      */
+    #[\Behat\Step\Given('/^I have specified a destFileName (.*)$/')]
     public function iHaveSpecifiedADestFileName($DestinationFileName)
     {
         $this->request->set_dest_file_name($DestinationFileName);

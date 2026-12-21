@@ -57,7 +57,7 @@ class BaseTestContext extends TestCase
     }
 
     public function getConfig() {
-        return \GuzzleHttp\json_decode(file_get_contents(realpath(__DIR__  . '/../../..' . "/Settings/servercreds.json")), true);
+        return json_decode(file_get_contents(realpath(__DIR__  . '/../../..' . "/Settings/servercreds.json")), true, 512, JSON_THROW_ON_ERROR);
     }
 
     public function uploadFile($file, $path){
@@ -78,7 +78,6 @@ class BaseTestContext extends TestCase
             return com_create_guid();
         }
         else {
-            mt_srand((double)microtime()*10000);//optional for php 4.2.0 and up.
             $charid = strtoupper(md5(uniqid(rand(), true)));
             $hyphen = chr(45);// "-"
             $uuid = chr(123)// "{"

@@ -36,9 +36,9 @@ trait SpecifyFormatOutputPathSteps
      *
      * @param string $OutPath output path
      *
-     * @Then   /^I have specified output path (.*)$/
      * @return void
      */
+    #[\Behat\Step\Then('/^I have specified output path (.*)$/')]
     public function iHaveSpecifiedOutputPath($OutPath)
     {
         $this->request->set_out_path($this->BaseRemoteOut() . $OutPath);
@@ -49,9 +49,9 @@ trait SpecifyFormatOutputPathSteps
      *
      * @param string $DestFormat document format
      *
-     * @Given  /^I have specified format (.*) document to be converted$/
      * @return void
      */
+    #[\Behat\Step\Given('/^I have specified format (.*) document to be converted$/')]
     public function iHaveSpecifiedFormatDocumentToBeConverted($DestFormat)
     {
         $this->request->set_format($DestFormat);

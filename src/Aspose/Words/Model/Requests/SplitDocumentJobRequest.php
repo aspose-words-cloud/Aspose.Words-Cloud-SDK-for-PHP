@@ -549,7 +549,7 @@ class SplitDocumentJobRequest extends BaseApiRequest
         if (isset($_tempBody)) {
             $headerParams['Content-Type'] = $_tempBody['mime'];
             if ($_tempBody['mime'] == 'application/json') {
-                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($_tempBody['content']));
+                $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($_tempBody['content']), JSON_THROW_ON_ERROR);
             } else {
                 $httpBody = ObjectSerializer::sanitizeForSerialization($_tempBody['content']);
             }

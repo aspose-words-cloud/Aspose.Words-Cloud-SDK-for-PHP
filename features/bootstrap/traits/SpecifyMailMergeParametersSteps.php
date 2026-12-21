@@ -36,9 +36,9 @@ trait SpecifyMailMergeParametersSteps
      *
      * @param bool $UseRegions use regions or not
      *
-     * @Given  /^I have specified withRegions (.*)$/
      * @return void
      */
+    #[\Behat\Step\Given('/^I have specified withRegions (.*)$/')]
     public function iHaveSpecifiedWithRegions($UseRegions)
     {
         $this->request->set_with_regions($UseRegions);
@@ -49,9 +49,9 @@ trait SpecifyMailMergeParametersSteps
      *
      * @param bool $UseWholeParagraphAsRegion use whole paragraph as region or not
      *
-     * @Given  /^I have specified useWholeParagraphAsRegion (.*)$/
      * @return void
      */
+    #[\Behat\Step\Given('/^I have specified useWholeParagraphAsRegion (.*)$/')]
     public function iHaveSpecifiedUseWholeParagraphAsRegion($UseWholeParagraphAsRegion)
     {
         $this->request->set_use_whole_paragraph_as_region($UseWholeParagraphAsRegion);
@@ -62,9 +62,9 @@ trait SpecifyMailMergeParametersSteps
      *
      * @param string $Cleanup cleanup option
      *
-     * @Given  /^I have specified a cleanup option (.*)$/
      * @return void
      */
+    #[\Behat\Step\Given('/^I have specified a cleanup option (.*)$/')]
     public function iHaveSpecifiedACleanupOption($Cleanup)
     {
         $this->request->set_cleanup($Cleanup);

@@ -47,9 +47,9 @@ class PutExecuteMailMergeContext extends BaseTest\BaseContext
     /**
      * Step for executing mailmerge
      *
-     * @When   /^I execute mail merge online$/
      * @return void
      */
+    #[\Behat\Step\When('/^I execute mail merge online$/')]
     public function iExecuteMailMergeOnline()
     {
         $this->response = $this->context->get_api()->executeMailMergeOnline($this->request);

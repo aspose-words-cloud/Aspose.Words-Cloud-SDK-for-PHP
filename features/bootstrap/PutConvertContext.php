@@ -52,9 +52,9 @@ class PutConvertContext extends BaseTest\BaseContext
      *
      * @param string $DocName name of document
      *
-     * @Given  /^I have specified document (.*) to send it in request body$/
      * @return void
      */
+    #[\Behat\Step\Given('/^I have specified document (.*) to send it in request body$/')]
     public function iHaveSpecifiedDocumentToSendItInRequestBody($DocName)
     {
         $file = realpath(__DIR__ . '/../..') . '/TestData/DocumentActions/ConvertDocument/' . $DocName;
@@ -64,9 +64,9 @@ class PutConvertContext extends BaseTest\BaseContext
     /**
      * Step for executing conversion
      *
-     * @When   /^I execute conversion \(PUT convert\)$/
      * @return void
      */
+    #[\Behat\Step\When('/^I execute conversion \\(PUT convert\\)$/')]
     public function iExecuteConversionPUTConvert()
     {
         $this->response = $this->context->get_api()->convertDocument($this->request);

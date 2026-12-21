@@ -52,9 +52,9 @@ class SaveAsContext extends BaseTest\BaseContext
      *
      * @param string $DestFormat destination format
      *
-     * @Given  /^I have specified save format (.*) document to be converted$/
      * @return void
      */
+    #[\Behat\Step\Given('/^I have specified save format (.*) document to be converted$/')]
     public function iHaveSpecifiedSaveFormatDocumentToBeConverted($DestFormat)
     {
         $this->request->get_save_options_data()->setSaveFormat($DestFormat);
@@ -63,9 +63,9 @@ class SaveAsContext extends BaseTest\BaseContext
     /**
      * Step for executing conversion from storage
      *
-     * @When   /^I execute conversion from storage \(POST SaveAs\)$/
      * @return void
      */
+    #[\Behat\Step\When('/^I execute conversion from storage \\(POST SaveAs\\)$/')]
     public function iExecuteConversionFromStoragePOSTSaveAs()
     {
         $this->response = $this->context->get_api()->saveAs($this->request);
@@ -74,9 +74,9 @@ class SaveAsContext extends BaseTest\BaseContext
     /**
      * Step for correct encoding assertion
      *
-     * @Given  /^symbols are encoded properly$/
      * @return void
      */
+    #[\Behat\Step\Given('/^symbols are encoded properly$/')]
     public function symbolsAreEncodedProperly()
     {
         $textItems = json_decode($this->context
@@ -95,9 +95,9 @@ class SaveAsContext extends BaseTest\BaseContext
      *
      * @param string $OutPath path
      *
-     * @Given  /^I have specified destFileName (.*)$/
      * @return void
      */
+    #[\Behat\Step\Given('/^I have specified destFileName (.*)$/')]
     public function iHaveSpecifiedDestFileName($OutPath)
     {
         $this->request->get_save_options_data()->setFileName($OutPath);

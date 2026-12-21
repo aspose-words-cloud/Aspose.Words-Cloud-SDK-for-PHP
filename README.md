@@ -13,6 +13,12 @@ This repository contains Aspose.Words Cloud SDK for PHP source code. This SDK al
 * Watermarks and protection
 * Full read & write access to Document Object Model, including sections, paragraphs, text, images, tables, headers/footers and many others
 
+## Enhancements in Version 27.1
+
+- The SDK now works with Guzzle 8 ('guzzlehttp/guzzle' '^7.19 || ^8.0') and phpseclib 4 ('phpseclib/phpseclib' '^3.0.60 || ^4.0'); applications that use Guzzle 7 or phpseclib 3 keep working.
+- Removed the use of the deprecated 'GuzzleHttp\json_encode' and 'GuzzleHttp\json_decode' functions, which Guzzle 8 no longer provides.
+- Updated development dependencies: PHPUnit 11.5, Behat 4.1 (steps use PHP attributes; configuration moved from 'behat.yml' to 'behat.php'), PHP_CodeSniffer 4.0.
+
 ## Enhancements in Version 26.12
 
 - Added 'InsertDrawingObjectByReference' method to insert a drawing object with the image passed as 'FileReference': a storage path in the document folder or its subfolders, a public HTTP(S) URL, or a request part.
@@ -66,8 +72,6 @@ This repository contains Aspose.Words Cloud SDK for PHP source code. This SDK al
 - Added 'OfficeMathExportMode' property for TextSaveOptionsData class.
 - Added 'ExportFloatingShapesAsInlineTag' property for PdfSaveOptionsData class.
 
-
-## Enhancements in Version 25.8
 
 
 
@@ -301,8 +305,6 @@ This repository contains Aspose.Words Cloud SDK for PHP source code. This SDK al
 - Added query parameter 'displayIntermediateResults' for batch requests. If 'false', the last response in batch will be returned only. Default is 'true'
 - Support encryption of 'CommonRequest.Password'. Automatic encryption of all passwords sent to the API server as request parameters.
 
-## Enhancements in Version 21.11
-
 
 
 ## Enhancements in Version 21.10
@@ -486,7 +488,7 @@ require_once('vendor/autoload.php');
 [Tests](tests/Aspose/Words) contain various examples of using the SDK.
 
 ## Dependencies
-- PHP 7.1 or later
+- PHP 8.1 or later
 - referenced packages (see [here](composer.json) for more details)
 
 ## Comparison with Old generation SDK

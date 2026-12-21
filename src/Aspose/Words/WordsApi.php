@@ -35,9 +35,6 @@ use GuzzleHttp\Psr7\MultipartStream;
 use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\RequestOptions;
 use Aspose\Words\Model\Requests;
-use phpseclib3\Crypt\PublicKeyLoader;
-use phpseclib3\Math\BigInteger;
-use phpseclib3\Crypt\RSA;
 use Aspose\Words\Encryptor;
 use Aspose\Words\JobHandler;
 
@@ -60,7 +57,7 @@ class WordsApi implements Encryptor
 
     /*
      * Stores RSA key
-     * @var phpseclib3\Crypt\Common\AsymmetricKey RSA key
+     * @var \phpseclib3\Crypt\RSA\PublicKey|\phpseclib4\Crypt\RSA\PublicKey RSA public key
      */
     protected $rsaKey;
 
@@ -58063,13 +58060,18 @@ class WordsApi implements Encryptor
                 $modulus = $response->getModulus();
             }
 
-            $this->rsaKey = PublicKeyLoader::load([
-                'e' => new BigInteger(base64_decode($exponent), 256),
-                'n' => new BigInteger(base64_decode($modulus), 256)
-            ]);
+            // phpseclib 3 and 4 have the same RSA API under different root namespaces.
+            $phpseclib = class_exists('\phpseclib4\Crypt\PublicKeyLoader') ? '\phpseclib4' : '\phpseclib3';
+            $publicKeyLoader = $phpseclib . '\Crypt\PublicKeyLoader';
+            $bigInteger = $phpseclib . '\Math\BigInteger';
+            $rsa = $phpseclib . '\Crypt\RSA';
+            $this->rsaKey = $publicKeyLoader::load([
+                'e' => new $bigInteger(base64_decode($exponent), 256),
+                'n' => new $bigInteger(base64_decode($modulus), 256)
+            ])->withPadding($rsa::ENCRYPTION_PKCS1);
         }
 
-        return base64_encode(RSA::loadPublicKey($this->rsaKey)->withPadding(RSA::ENCRYPTION_PKCS1)->encrypt($data));
+        return base64_encode($this->rsaKey->encrypt($data));
     }
 
     /*
