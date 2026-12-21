@@ -15,6 +15,7 @@ This repository contains Aspose.Words Cloud SDK for PHP source code. This SDK al
 
 ## Enhancements in Version 27.1
 
+- Breaking change: the SDK now requires PHP 8.3 or later. PHP 8.1 and 8.2 no longer receive security fixes; on older PHP versions Composer keeps the previous SDK release.
 - The SDK now works with Guzzle 8 ('guzzlehttp/guzzle' '^7.19 || ^8.0') and phpseclib 4 ('phpseclib/phpseclib' '^3.0.60 || ^4.0'); applications that use Guzzle 7 or phpseclib 3 keep working.
 - Removed the use of the deprecated 'GuzzleHttp\json_encode' and 'GuzzleHttp\json_decode' functions, which Guzzle 8 no longer provides.
 - Updated development dependencies: PHPUnit 11.5, Behat 4.1 (steps use PHP attributes; configuration moved from 'behat.yml' to 'behat.php'), PHP_CodeSniffer 4.0.
@@ -488,7 +489,7 @@ require_once('vendor/autoload.php');
 [Tests](tests/Aspose/Words) contain various examples of using the SDK.
 
 ## Dependencies
-- PHP 8.1 or later
+- PHP 8.3 or later
 - referenced packages (see [here](composer.json) for more details)
 
 ## Comparison with Old generation SDK
