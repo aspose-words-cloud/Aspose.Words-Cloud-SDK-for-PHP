@@ -35,8 +35,17 @@ def runtests(dockerImageVersion)
             }
             
             if (needToBuild) {
-                def testImage = docker.build("asposewordsphp:${dockerImageVersion}", "--pull ./docker/${dockerImageVersion}")
-                
+                // Pull the public base image without inheriting the agent's Docker Hub login.
+                def configDir = sh(script: 'mktemp -d', returnStdout: true).trim()
+                def testImage
+                try {
+                    withEnv(["DOCKER_CONFIG=${configDir}"]) {
+                        testImage = docker.build("asposewordsphp:${dockerImageVersion}", "--pull ./docker/${dockerImageVersion}")
+                    }
+                } finally {
+                    dir(configDir) { deleteDir() }
+                }
+
                 testImage.inside("--entrypoint=''") {
                     stage('build'){
                         if (params.packageTesting) {
